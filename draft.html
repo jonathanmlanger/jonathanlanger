@@ -24,19 +24,21 @@
   --ops:#4E6B4F;        /* operations track */
   --ops-soft:#E2EBE0;
   --focus:#28598A;
+  --wall:#9AA5B1;
+  --bad:#B23B3B;
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
     --paper:#141A20; --surface:#1B232B; --ink:#E7ECF0; --muted:#A3AFBA; --line:#2E3944;
     --learn:#E0A64F; --learn-soft:#3A2D1A; --build:#7FB0E0; --build-soft:#1E3247;
-    --ops:#93B894; --ops-soft:#24332A; --focus:#7FB0E0; color-scheme:dark;
+    --ops:#93B894; --ops-soft:#24332A; --focus:#7FB0E0; --wall:#56626F; --bad:#E07A7A; color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
   --paper:#141A20; --surface:#1B232B; --ink:#E7ECF0; --muted:#A3AFBA; --line:#2E3944;
   --learn:#E0A64F; --learn-soft:#3A2D1A; --build:#7FB0E0; --build-soft:#1E3247;
-  --ops:#93B894; --ops-soft:#24332A; --focus:#7FB0E0; color-scheme:dark;
+  --ops:#93B894; --ops-soft:#24332A; --focus:#7FB0E0; --wall:#56626F; --bad:#E07A7A; color-scheme:dark;
 }
 
 *{box-sizing:border-box}
@@ -49,42 +51,66 @@ a{color:inherit}
 .wrap{max-width:1080px;margin:0 auto;padding:0 1.5rem}
 
 /* Header */
-header.site{border-bottom:1px solid var(--line);background:var(--paper)}
-header.site .wrap{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding-top:1rem;padding-bottom:1rem;flex-wrap:wrap}
+header.site{background:var(--paper)}
+header.site .wrap{display:flex;justify-content:flex-end;align-items:center;padding-top:2rem;padding-bottom:0}
 .brand{font-family:"Newsreader",Georgia,serif;font-size:1.35rem;text-decoration:none;font-weight:600}
-nav ul{list-style:none;display:flex;gap:1.5rem;margin:0;padding:0;flex-wrap:wrap}
+nav ul{list-style:none;display:flex;gap:2rem;margin:0;padding:0;flex-wrap:wrap}
 nav a{text-decoration:none;color:var(--muted);font-weight:500;font-size:.95rem}
 nav a:hover{color:var(--ink)}
 
 /* Hero */
-.hero{padding:4.5rem 0 4rem}
+.hero{padding:3.5rem 0 4rem}
 .hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:3.5rem;align-items:center}
 .hero h1{font-size:clamp(2.4rem,5vw,3.6rem);letter-spacing:-.01em}
 .statement{margin:1.75rem 0 0;padding:0;list-style:none;display:grid;gap:.9rem}
 .statement li{padding-left:1rem;border-left:4px solid;font-size:1.2rem;max-width:34ch}
 .statement .s-learn{border-color:var(--learn)}
 .statement .s-build{border-color:var(--build)}
-.hero p.lede{color:var(--muted);max-width:52ch;margin:1.75rem 0 2rem}
+.hero p.lede{color:var(--muted);max-width:52ch;margin:1.75rem 0 0}
 .btns{display:flex;gap:.75rem;flex-wrap:wrap}
 .btn{display:inline-block;padding:.75rem 1.25rem;border-radius:6px;text-decoration:none;font-weight:600;font-size:.95rem;border:1.5px solid var(--ink)}
 .btn.primary{background:var(--ink);color:var(--paper)}
 .btn:hover{opacity:.85}
+.now{margin:1.25rem 0 2rem;padding:.9rem 1.1rem;background:var(--build-soft);border-radius:8px;max-width:52ch;font-size:.975rem;line-height:1.55}
+.now a{color:var(--build);font-weight:600;white-space:nowrap;text-underline-offset:3px}
 
-/* Signature: standards map */
-.map{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:1.5rem}
-.map h2{font-size:1.15rem;margin-bottom:.25rem}
-.map p{margin:0 0 1rem;color:var(--muted);font-size:.875rem;line-height:1.45}
-.grid{display:grid;grid-template-columns:auto repeat(5,1fr);gap:4px;font-size:.75rem}
-.grid .hd{color:var(--muted);text-align:center;padding-bottom:.25rem;line-height:1.2}
-.grid .rl{color:var(--muted);padding-right:.5rem;align-self:center;white-space:nowrap}
-.cell{aspect-ratio:1;border-radius:3px;background:var(--line)}
-.c1{background:var(--build-soft)}
-.c2{background:color-mix(in srgb,var(--build) 55%,var(--build-soft))}
-.c3{background:var(--build)}
+/* Signature: Program the dot puzzle */
+.game{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:1.25rem;margin:0}
+.game h2{font-size:1.25rem;margin:0}
+.game .how{font-size:.875rem;color:var(--muted);margin:.15rem 0 .9rem;line-height:1.45}
+.game .how em{font-family:"Newsreader",Georgia,serif;font-size:1.1em;color:var(--ink)}
+.board{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;max-width:300px;margin:0 auto .9rem}
+.board .cell{aspect-ratio:1;border-radius:5px;background:var(--paper);display:grid;place-items:center;font-size:1.1rem}
+.board .cell.wall{background:var(--wall)}
+.board .cell.goal{background:var(--learn-soft);color:var(--learn)}
+.board .cell.trail{background:var(--build-soft)}
+.board .cell.win{background:var(--learn);color:var(--surface)}
+.bot{width:68%;height:68%;border-radius:50%;background:var(--build);position:relative;box-shadow:0 0 0 3px var(--surface)}
+.bot::before,.bot::after{content:"";position:absolute;width:20%;height:20%;border-radius:50%;background:var(--surface);top:34%;transition:transform .15s}
+.bot::before{left:24%}.bot::after{right:24%}
+.bot.U::before,.bot.U::after{transform:translateY(-55%)}
+.bot.D::before,.bot.D::after{transform:translateY(55%)}
+.bot.L::before,.bot.L::after{transform:translateX(-45%)}
+.bot.R::before,.bot.R::after{transform:translateX(45%)}
+.bot.bump{background:var(--bad)}
 @media (prefers-reduced-motion:no-preference){
-  .cell{animation:fill .5s ease-out both;animation-delay:calc(var(--i) * 45ms)}
-  @keyframes fill{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+  .bot.bump{animation:shake .3s}
+  @keyframes shake{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+  .bot.happy{animation:hop .5s ease-out 2}
+  @keyframes hop{50%{transform:translateY(-18%)}}
 }
+.program{min-height:2.5rem;display:flex;flex-wrap:wrap;gap:4px;padding:5px;border:1.5px dashed var(--line);border-radius:8px;margin-bottom:.6rem}
+.program .empty{font-size:.8rem;color:var(--muted);align-self:center;padding-left:.25rem}
+.chip{width:1.7rem;height:1.7rem;border-radius:5px;background:var(--build-soft);color:var(--build);display:grid;place-items:center;font-weight:600;font-size:.9rem}
+.chip.now{background:var(--build);color:var(--surface)}
+.chip.bad{background:var(--bad);color:var(--surface)}
+.pad{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-bottom:5px}
+.actions{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:5px}
+.game button{font:inherit;font-weight:600;font-size:.9rem;padding:.5rem 0;border-radius:7px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.game button:hover{border-color:var(--muted)}
+.game button.run{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.game button:disabled{opacity:.45;cursor:default}
+.game .msg{min-height:2.9rem;font-size:.875rem;line-height:1.45;margin:.7rem 0 0}
 
 /* Sections */
 section.block{padding:4rem 0;border-top:1px solid var(--line)}
@@ -104,6 +130,8 @@ section.block h2{font-size:clamp(1.8rem,3.5vw,2.4rem);margin-bottom:.5rem}
 .item[hidden]{display:none}
 .item summary{list-style:none;cursor:pointer;padding:1.25rem 1.5rem;display:grid;grid-template-columns:1fr auto;gap:.25rem 1rem;align-items:start}
 .item summary::-webkit-details-marker{display:none}
+.item summary:hover{background:color-mix(in srgb,var(--ink) 4%,var(--surface));border-radius:0 7px 7px 0}
+.item .result{grid-column:1;margin:.4rem 0 0;font-weight:600;font-size:.95rem;color:var(--ink)}
 .item h3{font-size:1.35rem}
 .item .one{grid-column:1;color:var(--muted);font-size:.975rem;margin:0}
 .tag{grid-row:1;grid-column:2;font-size:.8rem;font-weight:600;padding:.2rem .65rem;border-radius:999px;white-space:nowrap}
@@ -113,10 +141,17 @@ section.block h2{font-size:clamp(1.8rem,3.5vw,2.4rem);margin-bottom:.5rem}
 .toggle{grid-column:2;grid-row:2;font-size:.85rem;font-weight:500;color:var(--muted);text-align:right}
 .toggle::after{content:"Read case study"}
 .item[open] .toggle::after{content:"Close"}
-.case{padding:0 1.5rem 1.5rem;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem 2rem;border-top:1px solid var(--line);padding-top:1.25rem;margin:0 1.5rem;padding-left:0;padding-right:0}
+.case{border-top:1px solid var(--line);margin:0 1.5rem;padding:1.25rem 0 1.5rem}
+.case > div{max-width:68ch}
+.case > div + div{margin-top:1.15rem}
+.case ul{margin:.3rem 0 0;padding-left:1.2rem;color:var(--muted);font-size:.95rem}
+.case li + li{margin-top:.3rem}
+.case p + p{margin-top:.6rem}
+.close-case{display:block;margin-top:1.4rem;font:inherit;font-size:.9rem;font-weight:600;padding:.45rem 1rem;border-radius:6px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.close-case:hover{border-color:var(--ink)}
 .case h4{margin:0 0 .25rem;font-size:.9rem;font-weight:600}
 .case p{margin:0;font-size:.95rem;color:var(--muted)}
-.case .links{grid-column:1/-1;display:flex;gap:1.25rem;flex-wrap:wrap}
+.case .links{display:flex;gap:1.25rem;flex-wrap:wrap}
 .case .links a{font-weight:600;font-size:.95rem;color:var(--build)}
 
 /* Credentials */
@@ -141,6 +176,8 @@ footer{padding:2rem 0;color:var(--muted);font-size:.875rem;border-top:1px solid 
 .todo{background:color-mix(in srgb,var(--learn) 18%,transparent);border-radius:3px;padding:0 .2em}
 
 @media (max-width:820px){
+  header.site .wrap{justify-content:flex-start;padding-top:1.5rem}
+  nav ul{gap:1.25rem}
   .hero{padding:3rem 0}
   .hero .wrap,.about{grid-template-columns:1fr;gap:2.5rem}
   .case{grid-template-columns:1fr}
@@ -154,7 +191,6 @@ footer{padding:2rem 0;color:var(--muted);font-size:.875rem;border-top:1px solid 
 
 <header class="site">
   <div class="wrap">
-    <a class="brand" href="#top">Jonathan Langer</a>
     <nav aria-label="Main">
       <ul>
         <li><a href="#work">Work</a></li>
@@ -173,10 +209,11 @@ footer{padding:2rem 0;color:var(--muted);font-size:.875rem;border-top:1px solid 
       <div>
         <h1>Jonathan Langer</h1>
         <ul class="statement">
-          <li class="s-learn">I design how people learn technical skills.</li>
-          <li class="s-build">I build the tools that make that learning run.</li>
+          <li class="s-learn">I design lessons that make technical skills make sense.</li>
+          <li class="s-build">I build tools that take busywork off people’s plates.</li>
         </ul>
-        <p class="lede">Computer science educator with a master’s in teaching, a background in banking operations, and a habit of automating whatever slows people down.</p>
+        <p class="lede">Nine years teaching, six in banking operations, and a habit of automating whatever slows people down.</p>
+        <p class="now">Lately, I’ve been building a script that checks and scores routine assignments every night while I sleep. It’s turned a 30–60 minute task into about 10. <a href="#nightly-report">See how it works →</a></p>
         <div class="btns">
           <a class="btn primary" href="#work">See my work</a>
           <!-- EDIT: upload your resume PDF next to this file and keep the name resume.pdf -->
@@ -184,20 +221,24 @@ footer{padding:2rem 0;color:var(--muted);font-size:.875rem;border-top:1px solid 
         </div>
       </div>
 
-      <figure class="map" aria-labelledby="map-title">
-        <h2 id="map-title">Mapping standards, grades 6–8</h2>
-        <p>The core of my district scope and sequence: where each computer science concept is introduced, reinforced, and mastered.</p>
-        <div class="grid" role="img" aria-label="Grid showing computer science concepts across grades 6, 7 and 8, with coverage increasing by grade">
-          <div></div>
-          <div class="hd">Systems</div><div class="hd">Networks</div><div class="hd">Data</div><div class="hd">Coding</div><div class="hd">Impacts</div>
-          <div class="rl">Grade 6</div>
-          <div class="cell c1" style="--i:1"></div><div class="cell" style="--i:2"></div><div class="cell c1" style="--i:3"></div><div class="cell c2" style="--i:4"></div><div class="cell c2" style="--i:5"></div>
-          <div class="rl">Grade 7</div>
-          <div class="cell c2" style="--i:6"></div><div class="cell c2" style="--i:7"></div><div class="cell c2" style="--i:8"></div><div class="cell c2" style="--i:9"></div><div class="cell c1" style="--i:10"></div>
-          <div class="rl">Grade 8</div>
-          <div class="cell c3" style="--i:11"></div><div class="cell c2" style="--i:12"></div><div class="cell c3" style="--i:13"></div><div class="cell c3" style="--i:14"></div><div class="cell c3" style="--i:15"></div>
+      <section class="game" aria-labelledby="game-title">
+        <h2 id="game-title">Program the dot</h2>
+        <p class="how">A little puzzle I made. Line up your moves, then press Run to send the dot to the star. <em>Plan carefully, debug cheerfully.</em></p>
+        <div class="board" id="board" role="img" aria-label="Puzzle grid"></div>
+        <div class="program" id="program" aria-live="polite"></div>
+        <div class="pad">
+          <button type="button" data-move="U" aria-label="Add move up">↑</button>
+          <button type="button" data-move="D" aria-label="Add move down">↓</button>
+          <button type="button" data-move="L" aria-label="Add move left">←</button>
+          <button type="button" data-move="R" aria-label="Add move right">→</button>
         </div>
-      </figure>
+        <div class="actions">
+          <button type="button" id="undo">Undo</button>
+          <button type="button" id="newp">New</button>
+          <button type="button" class="run" id="run">Run</button>
+        </div>
+        <p class="msg" id="msg" aria-live="polite"></p>
+      </section>
     </div>
   </section>
 
@@ -217,7 +258,7 @@ footer{padding:2rem 0;color:var(--muted);font-size:.875rem;border-top:1px solid 
       <div class="work">
 
         <!-- CURRICULUM 1 -->
-        <details class="item" data-track="learn">
+        <details class="item" id="scope-and-sequence" data-track="learn">
           <summary>
             <h3>District CS scope and sequence</h3>
             <span class="tag learn">Curriculum design</span>
@@ -226,15 +267,38 @@ footer{padding:2rem 0;color:var(--muted);font-size:.875rem;border-top:1px solid 
           </summary>
           <div class="case">
             <div><h4>Problem</h4><p>Middle schools in the district taught computer science on different schedules and models, with uneven coverage of state standards between campuses.</p></div>
-            <div><h4>What I did</h4><p>Unpacked the Iowa CS standards, built a vertical alignment map across schools, and created a pacing guide and a standards-unpacking workbook for our PLC.</p></div>
+            <div><h4>What I did</h4><p>As primary developer under the team lead, I unpacked the Iowa CS standards, built a vertical alignment map across schools, and created a pacing guide and a standards-unpacking workbook for our PLC.</p></div>
             <div><h4>Tools & skills</h4><p>Standards alignment, curriculum mapping, Google Sheets, cross-school collaboration.</p></div>
             <div><h4>Result</h4><p><span class="todo">[EDIT: e.g., adopted by X schools, closed Y standards gaps]</span></p></div>
-            <div class="links"><a href="#">View sample pages</a></div>
+          </div>
+        </details>
+
+        <!-- TOOL: NIGHTLY GRADE REPORT -->
+        <details class="item" id="nightly-report" data-track="build">
+          <summary>
+            <h3>Nightly grade report</h3>
+            <span class="tag build">Tools & apps</span>
+            <p class="one">An automated daily reconciliation that checks every student’s work against two systems and flags what needs attention.</p>
+            <p class="result">Grading time per assignment: 30–60 min → about 10 min</p>
+            <span class="toggle" aria-hidden="true"></span>
+          </summary>
+          <div class="case">
+            <div><h4>Problem</h4><p>Each assignment for six sections of 8th grade required two checks per student: was the work turned in, and was the check-in form completed? Cross-referencing both systems by hand took 30–60 minutes per assignment, plus re-checking older zeros whenever late work came in.</p></div>
+            <div><h4>What I built</h4><p>A Google Apps Script that runs automatically every night after the deadline. It:</p>
+              <ul>
+                <li>Pulls each newly due assignment, scores every student, and explains each zero (“Turned in, no form,” “Missing”)</li>
+                <li>Writes a color-coded report grouped by class period and sorted for fast gradebook entry</li>
+                <li>Re-checks earlier zeros nightly and logs late-work corrections with dates, creating an audit trail</li>
+                <li>Emails a morning summary of new scores and changes</li>
+              </ul>
+              <p>I designed the workflow and requirements, built and debugged it with AI assistance, then tested and deployed it.</p></div>
+            <div><h4>Tools & skills</h4><p>Google Apps Script (JavaScript), Classroom API, Forms and Sheets services, time-based triggers.</p></div>
+            <div><h4>Result</h4><p>Running nightly since mid-November 2026. On its first run, it backfilled the full month in chunks to clear a grading backlog. It cut grading time for completion-based assignments from 30–60 minutes to about 10, a 65–85% reduction. It handles the routine checking so my time goes to the assignments that need real judgment.</p></div>
           </div>
         </details>
 
         <!-- TOOL 1 -->
-        <details class="item" data-track="build">
+        <details class="item" id="grading-tool" data-track="build">
           <summary>
             <h3>Automated grading tool</h3>
             <span class="tag build">Tools & apps</span>
@@ -251,7 +315,7 @@ footer{padding:2rem 0;color:var(--muted);font-size:.875rem;border-top:1px solid 
         </details>
 
         <!-- CURRICULUM 2 -->
-        <details class="item" data-track="learn">
+        <details class="item" id="iot-unit" data-track="learn">
           <summary>
             <h3>IoT design project unit</h3>
             <span class="tag learn">Curriculum design</span>
@@ -268,7 +332,7 @@ footer{padding:2rem 0;color:var(--muted);font-size:.875rem;border-top:1px solid 
         </details>
 
         <!-- TOOL 2 -->
-        <details class="item" data-track="build">
+        <details class="item" id="noise-monitor" data-track="build">
           <summary>
             <h3>Classroom noise monitor</h3>
             <span class="tag build">Tools & apps</span>
@@ -285,7 +349,7 @@ footer{padding:2rem 0;color:var(--muted);font-size:.875rem;border-top:1px solid 
         </details>
 
         <!-- OPS 1 -->
-        <details class="item" data-track="ops">
+        <details class="item" id="banking-operations" data-track="ops">
           <summary>
             <h3>Banking operations and system migration</h3>
             <span class="tag ops">Operations</span>
@@ -301,7 +365,7 @@ footer{padding:2rem 0;color:var(--muted);font-size:.875rem;border-top:1px solid 
         </details>
 
         <!-- TOOL 3 -->
-        <details class="item" data-track="build">
+        <details class="item" id="submission-checker" data-track="build">
           <summary>
             <h3>Google Classroom submission checker</h3>
             <span class="tag build">Tools & apps</span>
@@ -318,7 +382,7 @@ footer{padding:2rem 0;color:var(--muted);font-size:.875rem;border-top:1px solid 
         </details>
 
         <!-- CURRICULUM 3 -->
-        <details class="item" data-track="learn">
+        <details class="item" id="design-unit" data-track="learn">
           <summary>
             <h3>Human-centered design unit</h3>
             <span class="tag learn">Curriculum design</span>
@@ -334,7 +398,7 @@ footer{padding:2rem 0;color:var(--muted);font-size:.875rem;border-top:1px solid 
         </details>
 
         <!-- TOOL 4 -->
-        <details class="item" data-track="build">
+        <details class="item" id="escape-room" data-track="build">
           <summary>
             <h3>BREACH: Node 7 escape room</h3>
             <span class="tag build">Tools & apps</span>
@@ -351,7 +415,7 @@ footer{padding:2rem 0;color:var(--muted);font-size:.875rem;border-top:1px solid 
         </details>
 
         <!-- CURRICULUM 4 -->
-        <details class="item" data-track="learn">
+        <details class="item" id="digital-citizenship" data-track="learn">
           <summary>
             <h3>Digital citizenship curriculum</h3>
             <span class="tag learn">Curriculum design</span>
@@ -379,15 +443,16 @@ footer{padding:2rem 0;color:var(--muted);font-size:.875rem;border-top:1px solid 
         <div>
           <h3>Education</h3>
           <ul>
-            <li>Master of Arts in Teaching <span class="todo">[EDIT: exact degree name]</span><span><span class="todo">[University, year]</span></span></li>
-            <li><span class="todo">[Bachelor’s degree]</span><span><span class="todo">[University, year]</span></span></li>
+            <li>Master of Arts in Teaching<span>Liberty University, 2022</span></li>
+            <li>BS in Religious Studies<span>Pillsbury College, 2005 · minors in English and Communications</span></li>
           </ul>
         </div>
         <div>
           <h3>Certifications</h3>
           <ul>
+            <li>Google AI Professional Certificate<span>Google</span></li>
             <li>Google IT Support Professional Certificate<span>Coursera</span></li>
-            <li><span class="todo">[Other Coursera certificate]</span><span>Coursera</span></li>
+            <li>Google Project Management Professional Certificate<span>Coursera · in progress</span></li>
           </ul>
         </div>
         <div>
@@ -395,6 +460,7 @@ footer{padding:2rem 0;color:var(--muted);font-size:.875rem;border-top:1px solid 
           <ul>
             <li>NewBoCo computer science educator conference<span>Physical computing and LED programming</span></li>
             <li>Code.org CS Discoveries<span><span class="todo">[EDIT: PD or facilitator training, year]</span></span></li>
+            <li>Computer Science Teachers Association (CSTA)<span>Member since 2026</span></li>
           </ul>
         </div>
       </div>
@@ -406,16 +472,16 @@ footer{padding:2rem 0;color:var(--muted);font-size:.875rem;border-top:1px solid 
     <div class="wrap about">
       <div>
         <h2>About</h2>
-        <p style="margin-top:1rem">I teach middle school computer science in Iowa, where I’ve written curriculum from single lessons up to a district-wide scope and sequence. Before teaching, I worked in banking operations, processing ACH payments and supporting a core system migration.</p>
-        <p>Both jobs taught me the same thing: people do their best work when the process is clear and the tools get out of the way. Now I’m looking for a role where I can design training, build tools, and help people adopt technology well.</p>
+        <p style="margin-top:1rem">I’ve taught for nine years, first English and now computer science, and spent six years in banking operations before that. The common thread is older than either job. I learned to program on my dad’s Commodore 64 by working through the instruction manual, and I’ve been the person reading the manual ever since: the one who figures out the new system, then helps everyone else feel at home with it.</p>
+        <p>That’s the work I want to keep doing: designing training, building tools, and helping people use technology well.</p>
       </div>
       <div class="contact" id="contact">
         <h2>Contact</h2>
         <p>Open to roles in technical training, instructional design, implementation, and educational technology.</p>
         <ul>
           <li><a href="mailto:hello@jonathanlanger.com">hello@jonathanlanger.com</a></li>
-          <li><a href="https://www.linkedin.com/in/">LinkedIn</a> <span class="todo">[EDIT: your profile URL]</span></li>
-          <li><a href="https://github.com/">GitHub</a> <span class="todo">[EDIT: your username]</span></li>
+          <li><a href="https://www.linkedin.com/in/jonathanlanger81/">LinkedIn</a></li>
+          <li><a href="https://github.com/jonathanmlanger">GitHub</a></li>
         </ul>
       </div>
     </div>
@@ -426,6 +492,136 @@ footer{padding:2rem 0;color:var(--muted);font-size:.875rem;border-top:1px solid 
   <div class="wrap">© <span id="yr">2026</span> Jonathan Langer</div>
 </footer>
 
+<script>
+(() => {
+const N = 6, MAX = 16;
+const DIRS = {U:[-1,0], D:[1,0], L:[0,-1], R:[0,1]};
+const ICON = {U:'↑', D:'↓', L:'←', R:'→'};
+const boardEl = document.getElementById('board');
+const progEl = document.getElementById('program');
+const msgEl = document.getElementById('msg');
+const runBtn = document.getElementById('run');
+let walls, start, goal, best, prog = [], pos, facing = 'R', running = false, solvedCount = 0;
+
+function shortest(s, g, w){
+  const seen = new Set([s.join()]); const q = [[s,0]];
+  while(q.length){
+    const [[r,c],d] = q.shift();
+    if(r===g[0] && c===g[1]) return d;
+    for(const [dr,dc] of Object.values(DIRS)){
+      const nr=r+dr, nc=c+dc, k=nr+','+nc;
+      if(nr<0||nc<0||nr>=N||nc>=N||w.has(k)||seen.has(k)) continue;
+      seen.add(k); q.push([[nr,nc],d+1]);
+    }
+  }
+  return -1;
+}
+const rnd = () => [Math.floor(Math.random()*N), Math.floor(Math.random()*N)];
+
+function newPuzzle(){
+  do{
+    walls = new Set(); start = rnd(); goal = rnd();
+    const count = 8 + Math.floor(Math.random()*4);
+    while(walls.size < count){
+      const w = rnd().join();
+      if(w!==start.join() && w!==goal.join()) walls.add(w);
+    }
+    best = shortest(start, goal, walls);
+  } while(best < 6 || best > 10);
+  prog = []; pos = [...start]; facing = goal[1] < start[1] ? 'L' : 'R';
+  msgEl.textContent = 'The shortest route takes ' + best + ' moves. No pressure.';
+  draw(); drawProg();
+}
+
+function draw(trail = [], mood = ''){
+  boardEl.innerHTML = '';
+  const t = new Set(trail.map(p => p.join()));
+  const atGoal = pos[0]===goal[0] && pos[1]===goal[1];
+  for(let r=0;r<N;r++) for(let c=0;c<N;c++){
+    const k = r+','+c, d = document.createElement('div');
+    d.className = 'cell';
+    if(walls.has(k)) d.classList.add('wall');
+    else if(k===goal.join()){ d.classList.add(atGoal ? 'win' : 'goal'); if(!atGoal) d.textContent = '★'; }
+    else if(t.has(k)) d.classList.add('trail');
+    if(r===pos[0] && c===pos[1]){
+      const b = document.createElement('div');
+      b.className = 'bot ' + facing + (mood ? ' ' + mood : '');
+      d.appendChild(b);
+    }
+    boardEl.appendChild(d);
+  }
+}
+
+function drawProg(active = -1, bad = -1){
+  progEl.innerHTML = '';
+  if(!prog.length) progEl.innerHTML = '<span class="empty">Your program goes here</span>';
+  prog.forEach((m,i) => {
+    const s = document.createElement('span');
+    s.className = 'chip' + (i===active ? ' now' : '') + (i===bad ? ' bad' : '');
+    s.textContent = ICON[m]; progEl.appendChild(s);
+  });
+  runBtn.disabled = !prog.length || running;
+}
+
+function reset(){ pos = [...start]; facing = prog.length ? prog[prog.length-1] : facing; }
+function add(m){
+  if(running) return;
+  if(prog.length >= MAX){ msgEl.textContent = 'That’s a long program! Try Undo and look for a shorter path.'; return; }
+  prog.push(m); reset(); draw(); drawProg();
+}
+function undo(){ if(running) return; prog.pop(); reset(); draw(); drawProg(); }
+
+function run(){
+  if(running || !prog.length) return;
+  running = true; pos = [...start];
+  const trail = [[...start]]; let i = 0;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  msgEl.textContent = 'Running…'; drawProg(0);
+  const stop = () => { running = false; runBtn.disabled = false; };
+  const step = () => {
+    facing = prog[i];
+    const [dr,dc] = DIRS[prog[i]];
+    const nr = pos[0]+dr, nc = pos[1]+dc;
+    if(nr<0||nc<0||nr>=N||nc>=N||walls.has(nr+','+nc)){
+      draw(trail, 'bump'); drawProg(-1, i);
+      msgEl.textContent = 'Bonk! Move ' + (i+1) + ' runs into ' + (walls.has(nr+','+nc) ? 'a wall' : 'the edge') + '. Every good program has a bug or two. Undo back to it and try again.';
+      return stop();
+    }
+    pos = [nr,nc]; trail.push([...pos]);
+    if(nr===goal[0] && nc===goal[1]){
+      draw(trail, 'happy'); drawProg(i);
+      const n = i+1; solvedCount++;
+      let m = n === best
+        ? 'Made it in ' + n + ' moves — the shortest possible. Beautiful program!'
+        : 'Made it in ' + n + ' moves. The shortest is ' + best + '. Can you find it?';
+      if(n === best && solvedCount >= 3) m += ' You’re on a roll; I’d hire you.';
+      msgEl.textContent = m;
+      return stop();
+    }
+    draw(trail); drawProg(i);
+    i++;
+    if(i >= prog.length){
+      msgEl.textContent = 'So close! The program ran out of moves before the star. Add a few more.';
+      drawProg(); return stop();
+    }
+    setTimeout(step, reduce ? 120 : 280);
+  };
+  setTimeout(step, reduce ? 60 : 200);
+}
+
+document.querySelectorAll('[data-move]').forEach(b => b.addEventListener('click', () => add(b.dataset.move)));
+document.getElementById('undo').addEventListener('click', undo);
+document.getElementById('newp').addEventListener('click', () => { if(!running) newPuzzle(); });
+runBtn.addEventListener('click', run);
+// Arrow keys only work once the puzzle has focus, so they never hijack page scrolling
+document.querySelector('.game').addEventListener('keydown', e => {
+  const map = {ArrowUp:'U', ArrowDown:'D', ArrowLeft:'L', ArrowRight:'R'};
+  if(map[e.key]){ e.preventDefault(); add(map[e.key]); }
+  else if(e.key === 'Backspace'){ e.preventDefault(); undo(); }
+});
+newPuzzle();
+})();
+</script>
 <script>
   // Project filters
   const buttons = document.querySelectorAll('.filters button');
@@ -438,6 +634,38 @@ footer{padding:2rem 0;color:var(--muted);font-size:.875rem;border-top:1px solid 
     });
   });
   document.getElementById('yr').textContent = new Date().getFullYear();
+
+  // Close button at the bottom of each case study
+  items.forEach(item => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'close-case';
+    btn.textContent = 'Close';
+    btn.addEventListener('click', () => {
+      item.open = false;
+      const sum = item.querySelector('summary');
+      sum.scrollIntoView({ block: 'nearest' });
+      sum.focus();
+    });
+    item.querySelector('.case').appendChild(btn);
+
+    // Keep the address bar pointing at the open case study, so it can be shared
+    item.addEventListener('toggle', () => {
+      // try/catch: some previews (like Claude's) block address-bar changes
+      try {
+        if (item.open) history.replaceState(null, '', '#' + item.id);
+        else if (location.hash === '#' + item.id) history.replaceState(null, '', location.pathname);
+      } catch (e) { /* ignore; the case study still opens and closes */ }
+    });
+  });
+
+  // Open a case study when someone arrives on its link (e.g. #nightly-report)
+  function openFromHash() {
+    const el = location.hash && document.getElementById(location.hash.slice(1));
+    if (el && el.matches('details.item')) { el.open = true; el.scrollIntoView(); }
+  }
+  openFromHash();
+  window.addEventListener('hashchange', openFromHash);
 </script>
 </body>
 </html>
