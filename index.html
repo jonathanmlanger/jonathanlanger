@@ -3,41 +3,93 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jonathan Langer</title>
-<meta name="description" content="Jonathan Langer designs how people learn technical skills and builds the tools that support them. Portfolio coming soon.">
+<title>Jonathan Langer | Learning Design, Training & Automation</title>
+<meta name="description" content="Jonathan Langer designs lessons that make technical skills make sense and builds tools that take busywork off people’s plates.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jonathanlanger.com/">
+<meta property="og:title" content="Jonathan Langer | Learning Design, Training & Automation">
+<meta property="og:description" content="Nine years teaching, six in banking operations, and a habit of automating whatever slows people down.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;1,6..72,400&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--paper:#F6F7F9;--surface:#FFFFFF;--ink:#1B2631;--muted:#56626F;--line:#D9DEE4;--wall:#9AA5B1;--learn:#A86A12;--learn-soft:#F5E9D6;--build:#28598A;--build-soft:#DFE9F4;--bad:#B23B3B;--focus:#28598A;color-scheme:light}
-@media (prefers-color-scheme:dark){:root{--paper:#141A20;--surface:#1B232B;--ink:#E7ECF0;--muted:#A3AFBA;--line:#2E3944;--wall:#56626F;--learn:#E0A64F;--learn-soft:#3A2D1A;--build:#7FB0E0;--build-soft:#1E3247;--bad:#E07A7A;--focus:#7FB0E0;color-scheme:dark}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.65 "Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
-.page{max-width:680px;margin:0 auto;padding:4.5rem 1.5rem 3rem}
-.status{display:inline-flex;align-items:center;gap:.5rem;font-size:.85rem;font-weight:500;color:var(--muted);margin-bottom:1.75rem}
-.status::before{content:"";width:.55rem;height:.55rem;border-radius:50%;background:var(--learn)}
-h1{font-family:"Newsreader",Georgia,"Times New Roman",serif;font-weight:500;font-size:clamp(2.5rem,7vw,3.5rem);line-height:1.1;margin:0 0 1.25rem}
-.intro{font-size:1.15rem;color:var(--ink);margin:0 0 1.5rem;max-width:56ch}
-.statement{list-style:none;margin:0 0 2.5rem;padding:0;display:grid;gap:.6rem}
-.statement li{padding-left:1rem;border-left:4px solid;font-size:1.1rem}
-.statement li:first-child{border-color:var(--learn)}
-.statement li:last-child{border-color:var(--build)}
-.bridge{color:var(--muted);margin:0 0 1.25rem;max-width:58ch}
-.bridge em{font-family:"Newsreader",Georgia,serif;font-size:1.15em;color:var(--ink)}
-a{color:var(--ink);font-weight:600}
-:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:4px}
+/* ===== Colors: edit here to change the whole site ===== */
+:root{
+  --paper:#F6F7F9;
+  --surface:#FFFFFF;
+  --ink:#1B2631;
+  --muted:#56626F;
+  --line:#D9DEE4;
+  --learn:#A86A12;      /* curriculum track */
+  --learn-soft:#F5E9D6;
+  --build:#28598A;      /* tools track */
+  --build-soft:#DFE9F4;
+  --ops:#4E6B4F;        /* operations track */
+  --ops-soft:#E2EBE0;
+  --focus:#28598A;
+  --wall:#9AA5B1;
+  --bad:#B23B3B;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --paper:#141A20; --surface:#1B232B; --ink:#E7ECF0; --muted:#A3AFBA; --line:#2E3944;
+    --learn:#E0A64F; --learn-soft:#3A2D1A; --build:#7FB0E0; --build-soft:#1E3247;
+    --ops:#93B894; --ops-soft:#24332A; --focus:#7FB0E0; --wall:#56626F; --bad:#E07A7A; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#141A20; --surface:#1B232B; --ink:#E7ECF0; --muted:#A3AFBA; --line:#2E3944;
+  --learn:#E0A64F; --learn-soft:#3A2D1A; --build:#7FB0E0; --build-soft:#1E3247;
+  --ops:#93B894; --ops-soft:#24332A; --focus:#7FB0E0; --wall:#56626F; --bad:#E07A7A; color-scheme:dark;
+}
 
-/* Game card */
-.game{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1.25rem;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.25rem;align-items:start}
-.board{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
-.cell{aspect-ratio:1;border-radius:5px;background:var(--paper);display:grid;place-items:center;font-size:1.1rem}
-.cell.wall{background:var(--wall)}
-.cell.goal{background:var(--learn-soft);color:var(--learn)}
-.cell.trail{background:var(--build-soft)}
-.cell.win{background:var(--learn);color:var(--surface)}
-/* the dot, with a little face that looks where it's going */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.6 "Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+h1,h2,h3{font-family:"Newsreader",Georgia,"Times New Roman",serif;font-weight:500;line-height:1.15;margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 1.5rem}
+
+/* Header */
+header.site{background:var(--paper)}
+header.site .wrap{display:flex;justify-content:flex-end;align-items:center;padding-top:2rem;padding-bottom:0}
+.brand{font-family:"Newsreader",Georgia,serif;font-size:1.35rem;text-decoration:none;font-weight:600}
+nav ul{list-style:none;display:flex;gap:2rem;margin:0;padding:0;flex-wrap:wrap}
+nav a{text-decoration:none;color:var(--muted);font-weight:500;font-size:.95rem}
+nav a:hover{color:var(--ink)}
+
+/* Hero */
+.hero{padding:3.5rem 0 4rem}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:3.5rem;align-items:center}
+.hero h1{font-size:clamp(2.4rem,5vw,3.6rem);letter-spacing:-.01em}
+.statement{margin:1.75rem 0 0;padding:0;list-style:none;display:grid;gap:.9rem}
+.statement li{padding-left:1rem;border-left:4px solid;font-size:1.2rem;max-width:34ch}
+.statement .s-learn{border-color:var(--learn)}
+.statement .s-build{border-color:var(--build)}
+.hero p.lede{color:var(--muted);max-width:52ch;margin:1.75rem 0 0}
+.btns{display:flex;gap:.75rem;flex-wrap:wrap}
+.btn{display:inline-block;padding:.75rem 1.25rem;border-radius:6px;text-decoration:none;font-weight:600;font-size:.95rem;border:1.5px solid var(--ink)}
+.btn.primary{background:var(--ink);color:var(--paper)}
+.btn:hover{opacity:.85}
+.now{margin:1.25rem 0 2rem;padding:.9rem 1.1rem;background:var(--build-soft);border-radius:8px;max-width:52ch;font-size:.975rem;line-height:1.55}
+.now a{color:var(--build);font-weight:600;white-space:nowrap;text-underline-offset:3px}
+
+/* Signature: Program the dot puzzle */
+.game{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:1.25rem;margin:0}
+.game h2{font-size:1.25rem;margin:0}
+.game .how{font-size:.875rem;color:var(--muted);margin:.15rem 0 .9rem;line-height:1.45}
+.game .how em{font-family:"Newsreader",Georgia,serif;font-size:1.1em;color:var(--ink)}
+.board{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;max-width:300px;margin:0 auto .9rem}
+.board .cell{aspect-ratio:1;border-radius:5px;background:var(--paper);display:grid;place-items:center;font-size:1.1rem}
+.board .cell.wall{background:var(--wall)}
+.board .cell.goal{background:var(--learn-soft);color:var(--learn)}
+.board .cell.trail{background:var(--build-soft)}
+.board .cell.win{background:var(--learn);color:var(--surface)}
 .bot{width:68%;height:68%;border-radius:50%;background:var(--build);position:relative;box-shadow:0 0 0 3px var(--surface)}
 .bot::before,.bot::after{content:"";position:absolute;width:20%;height:20%;border-radius:50%;background:var(--surface);top:34%;transition:transform .15s}
 .bot::before{left:24%}.bot::after{right:24%}
@@ -52,8 +104,6 @@ a{color:var(--ink);font-weight:600}
   .bot.happy{animation:hop .5s ease-out 2}
   @keyframes hop{50%{transform:translateY(-18%)}}
 }
-.controls h2{font-family:"Newsreader",Georgia,serif;font-weight:500;font-size:1.25rem;margin:0}
-.controls .how{font-size:.875rem;color:var(--muted);margin:.15rem 0 .75rem;line-height:1.45}
 .program{min-height:2.5rem;display:flex;flex-wrap:wrap;gap:4px;padding:5px;border:1.5px dashed var(--line);border-radius:8px;margin-bottom:.6rem}
 .program .empty{font-size:.8rem;color:var(--muted);align-self:center;padding-left:.25rem}
 .chip{width:1.7rem;height:1.7rem;border-radius:5px;background:var(--build-soft);color:var(--build);display:grid;place-items:center;font-weight:600;font-size:.9rem}
@@ -61,37 +111,125 @@ a{color:var(--ink);font-weight:600}
 .chip.bad{background:var(--bad);color:var(--surface)}
 .pad{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-bottom:5px}
 .actions{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:5px}
-button{font:inherit;font-weight:600;font-size:.9rem;padding:.5rem 0;border-radius:7px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
-button:hover{border-color:var(--muted)}
-button.run{background:var(--ink);border-color:var(--ink);color:var(--paper)}
-button:disabled{opacity:.45;cursor:default}
-.msg{min-height:2.9rem;font-size:.875rem;line-height:1.45;margin:.7rem 0 0}
-footer{margin-top:3rem;padding-top:1.5rem;border-top:1px solid var(--line);color:var(--muted);font-size:.95rem}
-footer p{margin:0 0 .35rem}
-@media (max-width:620px){
-  .page{padding-top:3rem}
-  .game{grid-template-columns:1fr}
+.game button{font:inherit;font-weight:600;font-size:.9rem;padding:.5rem 0;border-radius:7px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.game button:hover{border-color:var(--muted)}
+.game button.run{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.game button:disabled{opacity:.45;cursor:default}
+.game .msg{min-height:2.9rem;font-size:.875rem;line-height:1.45;margin:.7rem 0 0}
+
+/* Sections */
+section.block{padding:4rem 0;border-top:1px solid var(--line)}
+section.block h2{font-size:clamp(1.8rem,3.5vw,2.4rem);margin-bottom:.5rem}
+.intro{color:var(--muted);max-width:60ch;margin:0 0 2rem}
+
+/* Filters */
+.filters{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.5rem}
+.filters button{font:inherit;font-size:.9rem;font-weight:500;padding:.45rem .95rem;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+
+/* Work list */
+.work{display:grid;gap:.75rem}
+.item.unfinished{display:none !important}
+.item{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--build);border-radius:8px}
+.item[data-track="learn"]{border-left-color:var(--learn)}
+.item[data-track="ops"]{border-left-color:var(--ops)}
+.item[hidden]{display:none}
+.item summary{list-style:none;cursor:pointer;padding:1.25rem 1.5rem;display:grid;grid-template-columns:1fr auto;gap:.25rem 1rem;align-items:start}
+.item summary::-webkit-details-marker{display:none}
+.item summary:hover{background:color-mix(in srgb,var(--ink) 4%,var(--surface));border-radius:0 7px 7px 0}
+.item .result{grid-column:1;margin:.4rem 0 0;font-weight:600;font-size:.95rem;color:var(--ink)}
+.item h3{font-size:1.35rem}
+.item .one{grid-column:1;color:var(--muted);font-size:.975rem;margin:0}
+.tag{grid-row:1;grid-column:2;font-size:.8rem;font-weight:600;padding:.2rem .65rem;border-radius:999px;white-space:nowrap}
+.tag.learn{background:var(--learn-soft);color:var(--learn)}
+.tag.build{background:var(--build-soft);color:var(--build)}
+.tag.ops{background:var(--ops-soft);color:var(--ops)}
+.toggle{grid-column:2;grid-row:2;font-size:.85rem;font-weight:500;color:var(--muted);text-align:right}
+.toggle::after{content:"Read case study"}
+.item[open] .toggle::after{content:"Close"}
+.case{border-top:1px solid var(--line);margin:0 1.5rem;padding:1.25rem 0 1.5rem}
+.case > div{max-width:68ch}
+.case > div + div{margin-top:1.15rem}
+.case ul{margin:.3rem 0 0;padding-left:1.2rem;color:var(--muted);font-size:.95rem}
+.case li + li{margin-top:.3rem}
+.case p + p{margin-top:.6rem}
+.close-case{display:block;margin-top:1.4rem;font:inherit;font-size:.9rem;font-weight:600;padding:.45rem 1rem;border-radius:6px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.close-case:hover{border-color:var(--ink)}
+.case h4{margin:0 0 .25rem;font-size:.9rem;font-weight:600}
+.case p{margin:0;font-size:.95rem;color:var(--muted)}
+.case .links{display:flex;gap:1.25rem;flex-wrap:wrap}
+.case .links a{font-weight:600;font-size:.95rem;color:var(--build)}
+
+/* Credentials */
+.creds{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:2rem}
+.creds h3{font-size:1.25rem;margin-bottom:.75rem}
+.creds ul{margin:0;padding:0;list-style:none;display:grid;gap:.75rem}
+.creds li{padding-bottom:.75rem;border-bottom:1px solid var(--line)}
+.creds li span{display:block;color:var(--muted);font-size:.9rem}
+
+/* About & contact */
+.about{display:grid;grid-template-columns:1fr 1fr;gap:3rem}
+.about p{max-width:60ch;margin:0 0 1rem}
+.contact{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:2rem}
+.contact h2{margin-bottom:.75rem}
+.contact p{color:var(--muted);margin:0 0 1.25rem}
+.contact ul{list-style:none;padding:0;margin:0;display:grid;gap:.6rem}
+.contact a{font-weight:600}
+
+footer{padding:2rem 0;color:var(--muted);font-size:.875rem;border-top:1px solid var(--line)}
+
+/* EDIT markers: delete this rule once all placeholders are replaced */
+.todo{background:color-mix(in srgb,var(--learn) 18%,transparent);border-radius:3px;padding:0 .2em}
+
+@media (max-width:820px){
+  header.site .wrap{justify-content:flex-start;padding-top:1.5rem}
+  nav ul{gap:1.25rem}
+  .hero{padding:3rem 0}
+  .hero .wrap,.about{grid-template-columns:1fr;gap:2.5rem}
+  .case{grid-template-columns:1fr}
+  .item summary{grid-template-columns:1fr}
+  .tag{grid-row:auto;grid-column:1;justify-self:start;margin-top:.35rem}
+  .toggle{grid-column:1;grid-row:auto;text-align:left}
 }
 </style>
 </head>
 <body>
-<div class="page">
-  <main>
-    <span class="status">Portfolio under construction</span>
-    <h1>Hi, I’m Jonathan.</h1>
-    <p class="intro">I teach computer science in Iowa. Across nearly ten years in the classroom and six in banking before that, I’ve always been the one drawn to the technology, and to helping the people around me feel at home with it. These days, that means:</p>
-    <ul class="statement">
-      <li>Designing how people learn technical skills.</li>
-      <li>Building the tools that make that learning run.</li>
-    </ul>
 
-    <p class="bridge">The rest of the portfolio is on its way. Until then, here’s a little puzzle I made. It’s really a lesson in disguise: <em>plan carefully, debug cheerfully.</em></p>
+<header class="site">
+  <div class="wrap">
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#credentials">Credentials</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
 
-    <section class="game" aria-labelledby="game-title">
-      <div class="board" id="board" role="img" aria-label="Puzzle grid"></div>
-      <div class="controls">
+<main id="top">
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <h1>Jonathan Langer</h1>
+        <ul class="statement">
+          <li class="s-learn">I design lessons that make technical skills make sense.</li>
+          <li class="s-build">I build tools that take busywork off people’s plates.</li>
+        </ul>
+        <p class="lede">Nine years teaching, six in banking operations, and a habit of automating whatever slows people down.</p>
+        <p class="now">Lately, I’ve been building a script that checks and scores routine assignments every night while I sleep. It’s turned a 30–60 minute task into about 10. <a href="#nightly-report">See how it works →</a></p>
+        <div class="btns">
+          <a class="btn primary" href="#work">See my work</a>
+          <a class="btn" href="resume.pdf">Download resume</a>
+        </div>
+      </div>
+
+      <section class="game" aria-labelledby="game-title">
         <h2 id="game-title">Program the dot</h2>
-        <p class="how">Line up your moves, then press Run to send the dot to the star.</p>
+        <p class="how">A little puzzle I made. Line up your moves, then press Run to send the dot to the star. <em>Plan carefully, debug cheerfully.</em></p>
+        <div class="board" id="board" role="img" aria-label="Puzzle grid"></div>
         <div class="program" id="program" aria-live="polite"></div>
         <div class="pad">
           <button type="button" data-move="U" aria-label="Add move up">↑</button>
@@ -105,16 +243,275 @@ footer p{margin:0 0 .35rem}
           <button type="button" class="run" id="run">Run</button>
         </div>
         <p class="msg" id="msg" aria-live="polite"></p>
-      </div>
-    </section>
-  </main>
+      </section>
+    </div>
+  </section>
 
-  <footer>
-    <p>Thanks for stopping by. I’d love to hear from you at <a href="mailto:hello@jonathanlanger.com">hello@jonathanlanger.com</a>.</p>
-  </footer>
-</div>
+  <!-- ===== WORK ===== -->
+  <section class="block" id="work">
+    <div class="wrap">
+      <h2>Selected work</h2>
+      <p class="intro">Curriculum, software, and operations projects. Open any one to see the problem, what I did, and the result.</p>
+
+      <div class="filters" role="group" aria-label="Filter projects">
+        <button type="button" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" data-filter="learn" aria-pressed="false">Curriculum design</button>
+        <button type="button" data-filter="build" aria-pressed="false">Tools & apps</button>
+        <button type="button" data-filter="ops" aria-pressed="false">Operations</button>
+      </div>
+
+      <div class="work">
+
+        <!-- CURRICULUM 1 -->
+        <details class="item" id="scope-and-sequence" data-track="learn">
+          <summary>
+            <h3>District CS scope and sequence</h3>
+            <span class="tag learn">Curriculum design</span>
+            <p class="one">A grades 6–8 computer science pathway aligned across multiple schools and two delivery models.</p>
+            <p class="result">In progress · completion targeted for May 2027</p>
+            <span class="toggle" aria-hidden="true"></span>
+          </summary>
+          <div class="case">
+            <div><h4>Problem</h4><p>Middle schools in the district taught computer science on different schedules and models, with uneven coverage of state standards between campuses.</p></div>
+            <div><h4>What I did</h4><p>As primary developer under the team lead, I’m unpacking the Iowa CS standards, building a vertical alignment map across schools, and creating a pacing guide and a standards-unpacking workbook for our PLC.</p></div>
+            <div><h4>Tools & skills</h4><p>Standards alignment, curriculum mapping, Google Sheets, cross-school collaboration.</p></div>
+            <div><h4>Result</h4><p>In progress, with completion targeted for May 2027.</p></div>
+          </div>
+        </details>
+
+        <!-- TOOL: NIGHTLY GRADE REPORT -->
+        <details class="item" id="nightly-report" data-track="build">
+          <summary>
+            <h3>Nightly grade report</h3>
+            <span class="tag build">Tools & apps</span>
+            <p class="one">An automated daily reconciliation that checks every student’s work against two systems and flags what needs attention.</p>
+            <p class="result">Grading time per assignment: 30–60 min → about 10 min</p>
+            <span class="toggle" aria-hidden="true"></span>
+          </summary>
+          <div class="case">
+            <div><h4>Problem</h4><p>Each assignment for six sections of 8th grade required two checks per student: was the work turned in, and was the check-in form completed? Cross-referencing both systems by hand took 30–60 minutes per assignment, plus re-checking older zeros whenever late work came in.</p></div>
+            <div><h4>What I built</h4><p>A Google Apps Script that runs automatically every night after the deadline. It:</p>
+              <ul>
+                <li>Pulls each newly due assignment, scores every student, and explains each zero (“Turned in, no form,” “Missing”)</li>
+                <li>Writes a color-coded report grouped by class period and sorted for fast gradebook entry</li>
+                <li>Re-checks earlier zeros nightly and logs late-work corrections with dates, creating an audit trail</li>
+                <li>Emails a morning summary of new scores and changes</li>
+              </ul>
+              <p>I designed the workflow and requirements, built and debugged it with AI assistance, then tested and deployed it.</p></div>
+            <div><h4>Tools & skills</h4><p>Google Apps Script (JavaScript), Classroom API, Forms and Sheets services, time-based triggers.</p></div>
+            <div><h4>Result</h4><p>Running nightly since mid-November 2026. On its first run, it backfilled the full month in chunks to clear a grading backlog. It cut grading time for completion-based assignments from 30–60 minutes to about 10, a 65–85% reduction. It handles the routine checking so my time goes to the assignments that need real judgment.</p></div>
+          </div>
+        </details>
+
+        <!-- TOOL: PS QUICK DISCIPLINE -->
+        <details class="item" id="quick-discipline" data-track="build">
+          <summary>
+            <h3>PS Quick Discipline</h3>
+            <span class="tag build">Tools & apps</span>
+            <p class="one">A Chrome extension that turns a five-minute PowerSchool entry into a 30-second one.</p>
+            <p class="result">Each entry: about 5 min → 30 sec</p>
+            <span class="toggle" aria-hidden="true"></span>
+          </summary>
+          <div class="case">
+            <div><h4>Problem</h4><p>Logging a discipline entry in PowerSchool and letting parents know took about 5 minutes per entry, filling in the same kinds of details each time.</p></div>
+            <div><h4>What I built</h4><p>A Chrome extension that:</p>
+              <ul>
+                <li>Pre-fills discipline entries with templated responses</li>
+                <li>Adds parent emails automatically, for faster communication with families</li>
+              </ul></div>
+            <div><h4>Tools & skills</h4><p>JavaScript, Chrome extension development, PowerSchool.</p></div>
+            <div><h4>Result</h4><p>Cut each entry from about 5 minutes to 30 seconds, a 90% reduction, and passed the school’s IT approval process.</p></div>
+          </div>
+        </details>
+
+        <!-- TOOL 1 -->
+        <details class="item unfinished" id="grading-tool" data-track="build">
+          <summary>
+            <h3>Automated grading tool</h3>
+            <span class="tag build">Tools & apps</span>
+            <p class="one">A rule-based Google Apps Script grader that scored about 150 student project packets.</p>
+            <span class="toggle" aria-hidden="true"></span>
+          </summary>
+          <div class="case">
+            <div><h4>Problem</h4><p>Grading roughly 150 multi-part project packets by hand would have taken days and produced inconsistent scoring.</p></div>
+            <div><h4>What I did</h4><p>Wrote an Apps Script tool that reads each submission, applies rubric rules, and writes scores and feedback back to a gradebook sheet.</p></div>
+            <div><h4>Tools & skills</h4><p>Google Apps Script (JavaScript), Google Sheets and Docs APIs, rubric design.</p></div>
+            <div><h4>Result</h4><p><span class="todo">[EDIT: hours saved, e.g., ~X hours down to Y]</span></p></div>
+            <div class="links"><a href="#">Code on GitHub</a><a href="#">Watch walkthrough</a></div>
+          </div>
+        </details>
+
+        <!-- CURRICULUM 2 -->
+        <details class="item unfinished" id="iot-unit" data-track="learn">
+          <summary>
+            <h3>IoT design project unit</h3>
+            <span class="tag learn">Curriculum design</span>
+            <p class="one">A full 7th grade unit where students research a problem, collect survey data, and pitch a connected-device solution.</p>
+            <span class="toggle" aria-hidden="true"></span>
+          </summary>
+          <div class="case">
+            <div><h4>Problem</h4><p>Students needed a project that connected coding and data to real decisions, not just isolated exercises.</p></div>
+            <div><h4>What I did</h4><p>Designed lessons on survey design and turning data into decisions, a game-based review, a 40-question final review, and a pitch day students presented at.</p></div>
+            <div><h4>Tools & skills</h4><p>Project-based learning, assessment design, Google Slides and Forms, game-based review.</p></div>
+            <div><h4>Result</h4><p><span class="todo">[EDIT: completion rate, student feedback, or a standout pitch]</span></p></div>
+            <div class="links"><a href="#">View unit overview</a></div>
+          </div>
+        </details>
+
+        <!-- TOOL 2 -->
+        <details class="item" id="noise-monitor" data-track="build">
+          <summary>
+            <h3>Classroom noise monitor</h3>
+            <span class="tag build">Tools & apps</span>
+            <p class="one">A browser app that listens to room volume and turns staying focused into a team goal.</p>
+            <span class="toggle" aria-hidden="true"></span>
+          </summary>
+          <div class="case">
+            <div><h4>Problem</h4><p>Reminding a full class about noise levels took instruction time and put the teacher in the role of enforcer.</p></div>
+            <div><h4>What I did</h4><p>Built a web app that auto-calibrates to the room, shows tiered warnings, and tracks quiet streaks on a leaderboard.</p></div>
+            <div><h4>Tools & skills</h4><p>JavaScript, Web Audio API, HTML/CSS, GitHub Pages, iterating from user feedback.</p></div>
+            <div><h4>Result</h4><p>Helped with classroom management by giving students evidence of their own noise levels.</p></div>
+          </div>
+        </details>
+
+        <!-- OPS 1 -->
+        <details class="item" id="banking-operations" data-track="ops">
+          <summary>
+            <h3>Banking operations and teller training</h3>
+            <span class="tag ops">Operations</span>
+            <p class="one">Six years of deposit operations across two banks, including training tellers at three branches.</p>
+            <p class="result">A standard 8-hour workload, done in about 4</p>
+            <span class="toggle" aria-hidden="true"></span>
+          </summary>
+          <div class="case">
+            <div><h4>Problem</h4><p>A community bank’s deposit operations depended on fast, accurate processing every day, and tellers at three branches needed to scan deposits correctly and keep their equipment running.</p></div>
+            <div><h4>What I did</h4>
+              <ul>
+                <li>Processed deposits and handled data entry in a regulated banking environment at First National Bank Minnesota</li>
+                <li>Trained tellers at three branches on deposit scanning procedures, using printed handouts and hands-on coaching</li>
+                <li>Helped tellers troubleshoot computers and scanners</li>
+                <li>Supported the department’s transition when deposit operations were outsourced to Fiserv</li>
+                <li>Later scanned and balanced deposits at Fifth Third Bank’s operations center</li>
+              </ul></div>
+            <div><h4>Tools & skills</h4><p>Deposit processing and balancing, check scanning equipment, 10-key and data entry (typing 75–90 words per minute), teller training, troubleshooting.</p></div>
+            <div><h4>Result</h4><p>Completed a standard 8-hour deposit operations workload in about 4 hours. Six years of daily work in regulated banking operations, across two banks.</p></div>
+          </div>
+        </details>
+
+
+        <!-- CURRICULUM 3 -->
+        <details class="item unfinished" id="design-unit" data-track="learn">
+          <summary>
+            <h3>Human-centered design unit</h3>
+            <span class="tag learn">Curriculum design</span>
+            <p class="one">Lessons that teach empathy and user interviews before students design anything.</p>
+            <span class="toggle" aria-hidden="true"></span>
+          </summary>
+          <div class="case">
+            <div><h4>Problem</h4><p>Students jumped straight to building without understanding who they were building for.</p></div>
+            <div><h4>What I did</h4><p>Wrote lessons on empathy mapping and user interviews, plus a full unit assessment.</p></div>
+            <div><h4>Tools & skills</h4><p>Design thinking, backward design, assessment writing.</p></div>
+            <div><h4>Result</h4><p><span class="todo">[EDIT]</span></p></div>
+          </div>
+        </details>
+
+        <!-- TOOL 4 -->
+        <details class="item unfinished" id="escape-room" data-track="build">
+          <summary>
+            <h3>BREACH: Node 7 escape room</h3>
+            <span class="tag build">Tools & apps</span>
+            <p class="one">A web-based escape room that turns computer science review into a timed team mission.</p>
+            <span class="toggle" aria-hidden="true"></span>
+          </summary>
+          <div class="case">
+            <div><h4>Problem</h4><p>Review days often felt like repeat lessons, and engagement dropped.</p></div>
+            <div><h4>What I did</h4><p>Built a story-driven puzzle sequence where each lock requires applying a concept from the unit.</p></div>
+            <div><h4>Tools & skills</h4><p>HTML, CSS, JavaScript, game design, GitHub Pages.</p></div>
+            <div><h4>Result</h4><p><span class="todo">[EDIT]</span></p></div>
+            <div class="links"><a href="#">Play it</a></div>
+          </div>
+        </details>
+
+        <!-- CURRICULUM 4 -->
+        <details class="item unfinished" id="digital-citizenship" data-track="learn">
+          <summary>
+            <h3>Digital citizenship curriculum</h3>
+            <span class="tag learn">Curriculum design</span>
+            <p class="one">A school-wide expectations framework and lessons on responsible technology use.</p>
+            <span class="toggle" aria-hidden="true"></span>
+          </summary>
+          <div class="case">
+            <div><h4>Problem</h4><p>Students needed shared, memorable expectations for using devices and the internet.</p></div>
+            <div><h4>What I did</h4><p>Created a branded expectations matrix, poster, lessons, and game-based review questions.</p></div>
+            <div><h4>Tools & skills</h4><p>Curriculum writing, visual design, Gimkit.</p></div>
+            <div><h4>Result</h4><p><span class="todo">[EDIT]</span></p></div>
+          </div>
+        </details>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CREDENTIALS ===== -->
+  <section class="block" id="credentials">
+    <div class="wrap">
+      <h2>Credentials</h2>
+      <p class="intro">Formal education and the training I’ve added since.</p>
+      <div class="creds">
+        <div>
+          <h3>Education</h3>
+          <ul>
+            <li>Master of Arts in Teaching<span>Liberty University, 2022</span></li>
+            <li>BS in Religious Studies<span>Pillsbury College, 2005 · minors in English and Communications</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Certifications</h3>
+          <ul>
+            <li>Google AI Professional Certificate<span>Google</span></li>
+            <li>Google IT Support Professional Certificate<span>Coursera</span></li>
+            <li>Google Project Management Professional Certificate<span>Coursera · in progress</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Professional development</h3>
+          <ul>
+            <li>NewBoCo computer science educator conference<span>Physical computing and LED programming</span></li>
+            <li>Code.org CS Discoveries</li>
+            <li>Computer Science Teachers Association (CSTA)<span>Member since 2026</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ABOUT + CONTACT ===== -->
+  <section class="block" id="about">
+    <div class="wrap about">
+      <div>
+        <h2>About</h2>
+        <p style="margin-top:1rem">I’ve taught for nine years, first English and now computer science, and spent six years in banking operations before that. The common thread is older than either job. I learned to program on my dad’s Commodore 64 by working through the instruction manual, and I’ve been the person reading the manual ever since: the one who figures out the new system, then helps everyone else feel at home with it.</p>
+        <p>That’s the work I want to keep doing: designing training, building tools, and helping people use technology well.</p>
+      </div>
+      <div class="contact" id="contact">
+        <h2>Contact</h2>
+        <p>Open to roles in technical training, instructional design, implementation, and educational technology.</p>
+        <ul>
+          <li><a href="mailto:hello@jonathanlanger.com">hello@jonathanlanger.com</a></li>
+          <li><a href="https://www.linkedin.com/in/jonathanlanger81/">LinkedIn</a></li>
+          <li><a href="https://github.com/jonathanmlanger">GitHub</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">© <span id="yr">2026</span> Jonathan Langer</div>
+</footer>
 
 <script>
+(() => {
 const N = 6, MAX = 16;
 const DIRS = {U:[-1,0], D:[1,0], L:[0,-1], R:[0,1]};
 const ICON = {U:'↑', D:'↓', L:'←', R:'→'};
@@ -234,14 +631,64 @@ document.querySelectorAll('[data-move]').forEach(b => b.addEventListener('click'
 document.getElementById('undo').addEventListener('click', undo);
 document.getElementById('newp').addEventListener('click', () => { if(!running) newPuzzle(); });
 runBtn.addEventListener('click', run);
-document.addEventListener('keydown', e => {
-  if(e.target.tagName === 'A') return;
+// Arrow keys only work once the puzzle has focus, so they never hijack page scrolling
+document.querySelector('.game').addEventListener('keydown', e => {
   const map = {ArrowUp:'U', ArrowDown:'D', ArrowLeft:'L', ArrowRight:'R'};
   if(map[e.key]){ e.preventDefault(); add(map[e.key]); }
   else if(e.key === 'Backspace'){ e.preventDefault(); undo(); }
-  else if(e.key === 'Enter' && e.target.tagName !== 'BUTTON'){ e.preventDefault(); run(); }
 });
 newPuzzle();
+})();
+</script>
+<script>
+  // Project filters (unfinished projects stay hidden until they're written up)
+  const items = document.querySelectorAll('.item:not(.unfinished)');
+  const tracks = new Set([...items].map(it => it.dataset.track));
+  document.querySelectorAll('.filters button').forEach(b => {
+    if (b.dataset.filter !== 'all' && !tracks.has(b.dataset.filter)) b.remove();
+  });
+  if (tracks.size < 2) document.querySelector('.filters')?.remove();
+  const buttons = document.querySelectorAll('.filters button');
+  buttons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const f = btn.dataset.filter;
+      buttons.forEach(b => b.setAttribute('aria-pressed', b === btn));
+      items.forEach(it => { it.hidden = f !== 'all' && it.dataset.track !== f; });
+    });
+  });
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  // Close button at the bottom of each case study
+  items.forEach(item => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'close-case';
+    btn.textContent = 'Close';
+    btn.addEventListener('click', () => {
+      item.open = false;
+      const sum = item.querySelector('summary');
+      sum.scrollIntoView({ block: 'nearest' });
+      sum.focus();
+    });
+    item.querySelector('.case').appendChild(btn);
+
+    // Keep the address bar pointing at the open case study, so it can be shared
+    item.addEventListener('toggle', () => {
+      // try/catch: some previews (like Claude's) block address-bar changes
+      try {
+        if (item.open) history.replaceState(null, '', '#' + item.id);
+        else if (location.hash === '#' + item.id) history.replaceState(null, '', location.pathname);
+      } catch (e) { /* ignore; the case study still opens and closes */ }
+    });
+  });
+
+  // Open a case study when someone arrives on its link (e.g. #nightly-report)
+  function openFromHash() {
+    const el = location.hash && document.getElementById(location.hash.slice(1));
+    if (el && el.matches('details.item')) { el.open = true; el.scrollIntoView(); }
+  }
+  openFromHash();
+  window.addEventListener('hashchange', openFromHash);
 </script>
 </body>
 </html>
