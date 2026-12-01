@@ -78,6 +78,7 @@ nav a:hover{color:var(--ink)}
 .btn:hover{opacity:.85}
 .now{margin:1.25rem 0 2rem;padding:.9rem 1.1rem;background:var(--build-soft);border-radius:8px;max-width:52ch;font-size:.975rem;line-height:1.55}
 .now a{color:var(--build);font-weight:600;white-space:nowrap;text-underline-offset:3px}
+.now .now-links{display:flex;flex-wrap:wrap;gap:.35rem 1.25rem;margin-top:.45rem}
 
 /* Signature: Program the dot puzzle */
 .game{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:1.25rem;margin:0}
@@ -138,6 +139,8 @@ section.block h2{font-size:clamp(1.8rem,3.5vw,2.4rem);margin-bottom:.5rem}
 .item summary::-webkit-details-marker{display:none}
 .item summary:hover{background:color-mix(in srgb,var(--ink) 4%,var(--surface));border-radius:0 7px 7px 0}
 .item .result{grid-column:1;margin:.4rem 0 0;font-weight:600;font-size:.95rem;color:var(--ink)}
+.item .result a{color:var(--build);text-underline-offset:3px}
+.case li strong{color:var(--ink);font-weight:600}
 .item h3{font-size:1.35rem}
 .item .one{grid-column:1;color:var(--muted);font-size:.975rem;margin:0}
 .tag{grid-row:1;grid-column:2;font-size:.8rem;font-weight:600;padding:.2rem .65rem;border-radius:999px;white-space:nowrap}
@@ -152,7 +155,7 @@ section.block h2{font-size:clamp(1.8rem,3.5vw,2.4rem);margin-bottom:.5rem}
 .case > div + div{margin-top:1.15rem}
 .case ul{margin:.3rem 0 0;padding-left:1.2rem;color:var(--muted);font-size:.95rem}
 .case li + li{margin-top:.3rem}
-.case p + p{margin-top:.6rem}
+.case p + p,.case ul + p{margin-top:.6rem}
 .close-case{display:block;margin-top:1.4rem;font:inherit;font-size:.9rem;font-weight:600;padding:.45rem 1rem;border-radius:6px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
 .close-case:hover{border-color:var(--ink)}
 .case h4{margin:0 0 .25rem;font-size:.9rem;font-weight:600}
@@ -219,7 +222,7 @@ footer{padding:2rem 0;color:var(--muted);font-size:.875rem;border-top:1px solid 
           <li class="s-build">I build tools that take busywork off people’s plates.</li>
         </ul>
         <p class="lede">Nine years teaching, six in banking operations, and a habit of automating whatever slows people down.</p>
-        <p class="now">Lately, I’ve been building a script that checks and scores routine assignments every night while I sleep. It’s turned a 30–60 minute task into about 10. <a href="#nightly-report">See how it works →</a></p>
+        <p class="now">Lately, I’ve been building a data pipeline that takes in about 17,000 messy stock-market records every morning, cleans and checks each one, and publishes only what holds up. <span class="now-links"><a href="#market-pipeline">See how it works →</a><a href="/cleanitup/">Live results →</a></span></p>
         <div class="btns">
           <a class="btn primary" href="#work">See my work</a>
           <a class="btn" href="resume.pdf">Download resume</a>
@@ -262,6 +265,33 @@ footer{padding:2rem 0;color:var(--muted);font-size:.875rem;border-top:1px solid 
 
       <div class="work">
 
+        <!-- FEATURED DATA PROJECT: MARKET DATA PIPELINE -->
+        <details class="item" id="market-pipeline" data-track="build">
+          <summary>
+            <h3>Market data pipeline</h3>
+            <span class="tag build">Tools & apps</span>
+            <p class="one">Takes in about 17,000 messy stock-market records every trading day, cleans and checks each one, and publishes only data that’s reliable enough to make decisions on.</p>
+            <p class="result">Live and updating daily · <a href="/cleanitup/">see today’s results</a></p>
+            <span class="toggle" aria-hidden="true"></span>
+          </summary>
+          <div class="case">
+            <div><h4>Problem</h4><p>Decisions are only as good as the data behind them, and raw data is rarely clean. Daily prices for thinly traded penny stocks are a good example: records arrive with missing prices, impossible values (a day’s high below its low), duplicates, numbers sent as text, and stale entries from earlier days. Loading that as-is produces reports nobody should trust. Quietly deleting the bad rows is no better, because it hides how incomplete the data is.</p></div>
+            <div><h4>What I built</h4><p>An automated pipeline that runs every weekday morning without anyone touching it. It:</p>
+              <ul>
+                <li><strong>Collects</strong> the previous day’s prices for every US stock, including over-the-counter penny stocks, from a public market-data API. It retries through outages and automatically fills in any day a previous run missed</li>
+                <li><strong>Keeps the raw data</strong> exactly as it arrived, so any day can be re-checked or reprocessed later</li>
+                <li><strong>Cleans and validates</strong> every record with ten SQL rules. A record that fails is set aside with the reason it failed, never silently deleted, so nothing goes missing without a trace</li>
+                <li><strong>Separates “wrong” from “unusual.”</strong> A 300% jump in a penny stock can be real, so extreme moves are flagged for a person to review rather than thrown out</li>
+                <li><strong>Refuses to publish a bad day.</strong> If too many records fail, or a day arrives incomplete, the reports keep showing the last good day and an alert is raised automatically</li>
+                <li><strong>Presents the results</strong> on a public page that updates itself: the biggest penny-stock moves on unusual volume, the most volatile stocks, and a data-quality scorecard showing how much came in, what was set aside, and why</li>
+              </ul>
+              <p>I chose the data source, tools and quality rules and designed how the pipeline should behave when things go wrong, then built, tested and deployed it with AI assistance.</p></div>
+            <div><h4>Tools & skills</h4><p>SQL (dbt), Python, DuckDB and MotherDuck (cloud data warehouse), GitHub Actions for scheduling and alerts, REST APIs, automated testing, data-quality design, data visualization.</p></div>
+            <div><h4>Result</h4><p>A pipeline that checks about 17,000 records every trading day and is upfront about its data. Its first live runs surfaced three real problems: a software version the cloud warehouse didn’t support, a connection conflict, and over 10,000 penny stocks missing their company details. I traced each to its cause and fixed it. Anyone using the results can see exactly how complete and trustworthy each day’s data is before relying on it.</p></div>
+            <div class="links"><a href="/cleanitup/">See live results</a><a href="/cleanitup/docs/">Explore the data model</a><a href="https://github.com/jonathanmlanger/cleanitup">Code on GitHub</a></div>
+          </div>
+        </details>
+
         <!-- CURRICULUM 1 -->
         <details class="item" id="scope-and-sequence" data-track="learn">
           <summary>
@@ -300,32 +330,6 @@ footer{padding:2rem 0;color:var(--muted);font-size:.875rem;border-top:1px solid 
               <p>I designed the workflow and requirements, built and debugged it with AI assistance, then tested and deployed it.</p></div>
             <div><h4>Tools & skills</h4><p>Google Apps Script (JavaScript), Classroom API, Forms and Sheets services, time-based triggers.</p></div>
             <div><h4>Result</h4><p>Running nightly since mid-November 2026. On its first run, it backfilled the full month in chunks to clear a grading backlog. It cut grading time for completion-based assignments from 30–60 minutes to about 10, a 65–85% reduction. It handles the routine checking so my time goes to the assignments that need real judgment.</p></div>
-          </div>
-        </details>
-
-        <!-- TOOL: MARKET DATA PIPELINE -->
-        <details class="item" id="market-pipeline" data-track="build">
-          <summary>
-            <h3>Market data pipeline</h3>
-            <span class="tag build">Tools & apps</span>
-            <p class="one">An automated daily pipeline that pulls prices for every US stock, checks each record against data-quality rules, and only publishes days that pass.</p>
-            <p class="result">Runs every trading day · live results page updates itself</p>
-            <span class="toggle" aria-hidden="true"></span>
-          </summary>
-          <div class="case">
-            <div><h4>Problem</h4><p>Real-world data is messy, and stock market data for thinly traded penny stocks is among the messiest: missing prices, impossible values, duplicate records, and numbers sent as text. A pipeline that loads it blindly produces reports nobody can trust, and one that silently drops bad rows hides the problem.</p></div>
-            <div><h4>What I built</h4><p>An end-to-end data pipeline that runs on a schedule in GitHub Actions. Each morning it:</p>
-              <ul>
-                <li>Downloads the previous day’s prices for every US stock from a public market-data API, retrying on outages and automatically filling in any day a previous run missed</li>
-                <li>Stores the raw data exactly as received, so any day can be reprocessed later</li>
-                <li>Cleans and validates every record with ten SQL rules, quarantining failures with the reason instead of deleting them</li>
-                <li>Stops before publishing if too many records fail, so reports keep showing the last good day, and opens an issue for review</li>
-                <li>Publishes analysis tables (penny-stock movers, volatility) to a cloud warehouse and rebuilds a public results page</li>
-              </ul>
-              <p>I chose the tools and data-quality rules and designed how the pipeline should handle failures, then built, tested and deployed it with AI assistance.</p></div>
-            <div><h4>Tools & skills</h4><p>Python, SQL, dbt, DuckDB / MotherDuck (cloud data warehouse), GitHub Actions, REST APIs, automated testing, data-quality design.</p></div>
-            <div><h4>Result</h4><p>A pipeline that runs daily without supervision and is honest about its data: every day’s results page shows how many records were checked, how many were set aside and why, and whether the day passed its quality gates.</p></div>
-            <div class="links"><a href="/cleanitup/">See live results</a><a href="https://github.com/jonathanmlanger/cleanitup">Code on GitHub</a></div>
           </div>
         </details>
 
