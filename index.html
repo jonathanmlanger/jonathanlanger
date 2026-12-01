@@ -303,6 +303,32 @@ footer{padding:2rem 0;color:var(--muted);font-size:.875rem;border-top:1px solid 
           </div>
         </details>
 
+        <!-- TOOL: MARKET DATA PIPELINE -->
+        <details class="item" id="market-pipeline" data-track="build">
+          <summary>
+            <h3>Market data pipeline</h3>
+            <span class="tag build">Tools & apps</span>
+            <p class="one">An automated daily pipeline that pulls prices for every US stock, checks each record against data-quality rules, and only publishes days that pass.</p>
+            <p class="result">Runs every trading day · live results page updates itself</p>
+            <span class="toggle" aria-hidden="true"></span>
+          </summary>
+          <div class="case">
+            <div><h4>Problem</h4><p>Real-world data is messy, and stock market data for thinly traded penny stocks is among the messiest: missing prices, impossible values, duplicate records, and numbers sent as text. A pipeline that loads it blindly produces reports nobody can trust, and one that silently drops bad rows hides the problem.</p></div>
+            <div><h4>What I built</h4><p>An end-to-end data pipeline that runs on a schedule in GitHub Actions. Each morning it:</p>
+              <ul>
+                <li>Downloads the previous day’s prices for every US stock from a public market-data API, retrying on outages and automatically filling in any day a previous run missed</li>
+                <li>Stores the raw data exactly as received, so any day can be reprocessed later</li>
+                <li>Cleans and validates every record with ten SQL rules, quarantining failures with the reason instead of deleting them</li>
+                <li>Stops before publishing if too many records fail, so reports keep showing the last good day, and opens an issue for review</li>
+                <li>Publishes analysis tables (penny-stock movers, volatility) to a cloud warehouse and rebuilds a public results page</li>
+              </ul>
+              <p>I chose the tools and data-quality rules and designed how the pipeline should handle failures, then built, tested and deployed it with AI assistance.</p></div>
+            <div><h4>Tools & skills</h4><p>Python, SQL, dbt, DuckDB / MotherDuck (cloud data warehouse), GitHub Actions, REST APIs, automated testing, data-quality design.</p></div>
+            <div><h4>Result</h4><p>A pipeline that runs daily without supervision and is honest about its data: every day’s results page shows how many records were checked, how many were set aside and why, and whether the day passed its quality gates.</p></div>
+            <div class="links"><a href="/cleanitup/">See live results</a><a href="https://github.com/jonathanmlanger/cleanitup">Code on GitHub</a></div>
+          </div>
+        </details>
+
         <!-- TOOL: PS QUICK DISCIPLINE -->
         <details class="item" id="quick-discipline" data-track="build">
           <summary>
